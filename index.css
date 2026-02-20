@@ -1,0 +1,419 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Vaporwave / Outrun Palette */
+    --background: 270 100% 4%;
+    --foreground: 0 0% 88%;
+
+    --card: 255 58% 15%;
+    --card-foreground: 0 0% 88%;
+
+    --popover: 255 58% 15%;
+    --popover-foreground: 0 0% 88%;
+
+    /* Primary = Hot Magenta */
+    --primary: 300 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Secondary = Electric Cyan */
+    --secondary: 180 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+
+    /* Accent = Sunset Orange */
+    --accent: 36 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    --muted: 264 48% 14%;
+    --muted-foreground: 270 20% 55%;
+
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 264 48% 21%;
+    --input: 264 48% 18%;
+    --ring: 300 100% 50%;
+
+    --radius: 0rem;
+
+    /* Game-specific tokens */
+    --pixel-blue: 210 80% 55%;
+    --pixel-purple: 270 60% 55%;
+    --xp-gold: 36 100% 60%;
+    --health-green: 120 60% 45%;
+    --pixel-red: 0 75% 55%;
+    --pixel-cyan: 180 100% 50%;
+
+    /* Vaporwave glow colors */
+    --neon-magenta: 300 100% 50%;
+    --neon-cyan: 180 100% 50%;
+    --neon-orange: 36 100% 50%;
+    --sunset-pink: 330 80% 55%;
+
+    --sidebar-background: 270 80% 6%;
+    --sidebar-foreground: 0 0% 88%;
+    --sidebar-primary: 300 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 264 48% 16%;
+    --sidebar-accent-foreground: 0 0% 88%;
+    --sidebar-border: 264 48% 18%;
+    --sidebar-ring: 300 100% 50%;
+
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    image-rendering: auto;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ===== GLOBAL VAPORWAVE EFFECTS ===== */
+
+/* CRT Scanline overlay — applied via a pseudo-element on #root */
+#root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  opacity: 0.4;
+}
+
+/* Subtle chromatic aberration overlay */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,0,255,0.015), rgba(0,255,255,0.01), rgba(255,0,255,0.015));
+}
+
+@layer components {
+  /* ===== PIXEL / NEON BORDERS ===== */
+  .pixel-border {
+    border: 2px solid hsl(var(--primary));
+    box-shadow:
+      0 0 10px hsl(var(--primary) / 0.3),
+      0 0 20px hsl(var(--primary) / 0.1),
+      inset 0 0 20px hsl(var(--primary) / 0.05);
+  }
+
+  .pixel-border-muted {
+    border: 2px solid hsl(var(--border));
+    box-shadow: 0 0 8px hsl(var(--border) / 0.3);
+  }
+
+  .pixel-border-accent {
+    border: 2px solid hsl(var(--accent));
+    box-shadow:
+      0 0 10px hsl(var(--accent) / 0.3),
+      0 0 20px hsl(var(--accent) / 0.1);
+  }
+
+  .pixel-border-secondary {
+    border: 2px solid hsl(var(--secondary));
+    box-shadow:
+      0 0 10px hsl(var(--secondary) / 0.3),
+      0 0 20px hsl(var(--secondary) / 0.1);
+  }
+
+  /* ===== TEXT EFFECTS ===== */
+  .pixel-text {
+    font-family: var(--font-pixel);
+    text-shadow: 0 0 8px hsl(var(--primary) / 0.4), 2px 2px 0 hsl(var(--background));
+  }
+
+  .pixel-text-glow {
+    font-family: var(--font-pixel);
+    text-shadow:
+      0 0 10px hsl(var(--primary) / 0.6),
+      0 0 30px hsl(var(--primary) / 0.3),
+      0 0 50px hsl(var(--primary) / 0.15);
+  }
+
+  .text-gradient-vapor {
+    background: linear-gradient(to right, hsl(var(--accent)), hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px hsl(var(--primary) / 0.4));
+  }
+
+  .text-glow-cyan {
+    color: hsl(var(--secondary));
+    filter: drop-shadow(0 0 5px hsl(var(--secondary) / 0.8));
+  }
+
+  /* ===== BUTTONS (Skewed Vaporwave) ===== */
+  .pixel-btn {
+    @apply px-6 py-3 font-bold transition-all duration-200 uppercase tracking-wider;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    background: transparent;
+    color: hsl(var(--secondary));
+    border: 2px solid hsl(var(--secondary));
+    transform: skewX(-12deg);
+    box-shadow: 0 0 10px hsl(var(--secondary) / 0.2);
+  }
+
+  .pixel-btn > * {
+    display: inline-block;
+    transform: skewX(12deg);
+  }
+
+  .pixel-btn:hover {
+    transform: skewX(0deg);
+    background: hsl(var(--secondary));
+    color: hsl(var(--background));
+    box-shadow: 0 0 25px hsl(var(--secondary) / 0.5);
+  }
+
+  .pixel-btn:active {
+    transform: skewX(0deg) scale(0.98);
+  }
+
+  .pixel-btn-secondary {
+    @apply px-6 py-3 font-bold transition-all duration-200 uppercase tracking-wider;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: 2px solid hsl(var(--primary));
+    transform: skewX(-12deg);
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+  }
+
+  .pixel-btn-secondary > * {
+    display: inline-block;
+    transform: skewX(12deg);
+  }
+
+  .pixel-btn-secondary:hover {
+    transform: skewX(0deg) scale(1.05);
+    box-shadow: 0 0 25px hsl(var(--primary) / 0.5);
+    opacity: 0.9;
+  }
+
+  .pixel-btn-accent {
+    @apply px-6 py-3 font-bold transition-all duration-200 uppercase tracking-wider;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    background: transparent;
+    color: hsl(var(--accent));
+    border: 2px solid hsl(var(--accent));
+    transform: skewX(-12deg);
+    box-shadow: 0 0 10px hsl(var(--accent) / 0.2);
+  }
+
+  .pixel-btn-accent > * {
+    display: inline-block;
+    transform: skewX(12deg);
+  }
+
+  .pixel-btn-accent:hover {
+    transform: skewX(0deg);
+    background: hsl(var(--accent));
+    color: hsl(var(--background));
+    box-shadow: 0 0 25px hsl(var(--accent) / 0.5);
+  }
+
+  /* ===== CARDS (Neon Glass Panels) ===== */
+  .pixel-card {
+    @apply rounded-none p-4;
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--primary) / 0.2);
+    border-top: 2px solid hsl(var(--secondary));
+    box-shadow:
+      0 0 15px hsl(var(--secondary) / 0.08),
+      inset 0 0 30px hsl(var(--background) / 0.5);
+    transition: all 0.2s ease;
+  }
+
+  .pixel-card:hover {
+    border-color: hsl(var(--secondary) / 0.5);
+    box-shadow:
+      0 0 25px hsl(var(--secondary) / 0.15),
+      inset 0 0 30px hsl(var(--background) / 0.5);
+  }
+
+  .pixel-card-primary {
+    @apply rounded-none p-4;
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--primary) / 0.3);
+    border-top: 2px solid hsl(var(--primary));
+    box-shadow:
+      0 0 20px hsl(var(--primary) / 0.1),
+      inset 0 0 30px hsl(var(--primary) / 0.03);
+  }
+
+  /* ===== XP BAR ===== */
+  .xp-bar-bg {
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .xp-bar-fill {
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--primary)));
+    box-shadow: 0 0 12px hsl(var(--accent) / 0.6), 0 0 24px hsl(var(--primary) / 0.3);
+  }
+
+  /* ===== ZONE GLOW EFFECTS ===== */
+  .zone-glow-gold {
+    box-shadow:
+      0 0 15px hsl(var(--primary) / 0.25),
+      0 0 40px hsl(var(--primary) / 0.1);
+  }
+
+  .zone-glow-green {
+    box-shadow:
+      0 0 15px hsl(var(--health-green) / 0.3),
+      0 0 40px hsl(var(--health-green) / 0.1);
+  }
+
+  .zone-glow-orange {
+    box-shadow:
+      0 0 15px hsl(var(--accent) / 0.3),
+      0 0 40px hsl(var(--accent) / 0.1);
+  }
+
+  .zone-glow-purple {
+    box-shadow:
+      0 0 15px hsl(var(--pixel-purple) / 0.3),
+      0 0 40px hsl(var(--pixel-purple) / 0.1);
+  }
+
+  .zone-glow-blue {
+    box-shadow:
+      0 0 15px hsl(var(--pixel-blue) / 0.3),
+      0 0 40px hsl(var(--pixel-blue) / 0.1);
+  }
+
+  /* ===== SCROLLBAR ===== */
+  .scrollbar-pixel::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scrollbar-pixel::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  .scrollbar-pixel::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 0 6px hsl(var(--primary) / 0.4);
+  }
+}
+
+@layer utilities {
+  .animate-pixel-bounce {
+    animation: pixel-bounce 0.6s steps(6) infinite;
+  }
+
+  .animate-pixel-float {
+    animation: pixel-float 3s ease-in-out infinite;
+  }
+
+  .animate-pixel-glow {
+    animation: neon-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-pixel-shake {
+    animation: pixel-shake 0.4s steps(4);
+  }
+
+  .animate-xp-fill {
+    animation: xp-fill 0.8s ease-out;
+  }
+
+  .animate-victory {
+    animation: victory 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+}
+
+@keyframes pixel-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pixel-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pixel-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes xp-fill {
+  from { width: 0; }
+}
+
+@keyframes victory {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes cyber-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { 
+    filter: brightness(1);
+    text-shadow: 0 0 8px hsl(var(--primary) / 0.4);
+  }
+  50% { 
+    filter: brightness(1.4);
+    text-shadow: 0 0 16px hsl(var(--primary) / 0.7), 0 0 32px hsl(var(--primary) / 0.3);
+  }
+}
